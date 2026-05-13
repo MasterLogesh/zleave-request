@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" changed_by="DEVELOPER">
+  <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+    <asx:values>
+      <IWSXQ_SRVC>
+        <BINDING_NAME>ZLEAVE_REQUEST_UI_O4</BINDING_NAME>
+        <BINDING_TYPE>ODATA</BINDING_TYPE>
+        <BINDING_VERSION>V4</BINDING_VERSION>
+        <SERVICE_DEF>ZSD_LEAVEREQUEST</SERVICE_DEF>
+        <CATEGORY>UI</CATEGORY>
+        <DESCRIPTION>Leave Request OData V4 UI Binding</DESCRIPTION>
+      </IWSXQ_SRVC>
+    </asx:values>
+  </asx:abap>
+</abapGit>

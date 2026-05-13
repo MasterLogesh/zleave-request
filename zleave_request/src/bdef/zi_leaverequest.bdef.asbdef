@@ -1,0 +1,78 @@
+managed implementation in class ZBP_LeaveRequest unique;
+with draft;
+
+define behavior for ZI_LeaveRequest alias LeaveRequest
+persistent table zleave_request
+draft table ZLEAVE_REQ_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+
+{
+  ///////////////////////////////////////////////////////////////
+  // Field Control
+  ///////////////////////////////////////////////////////////////
+  field ( readonly )
+  RequestUUID,
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChangedAt;
+
+  field ( mandatory )
+  EmployeeID,
+  LeaveType,
+  StartDate,
+  EndDate;
+
+  ///////////////////////////////////////////////////////////////
+  // Standard CRUD Operations
+  ///////////////////////////////////////////////////////////////
+  create;
+  update;
+  delete;
+
+  ///////////////////////////////////////////////////////////////
+  // Draft Actions
+  ///////////////////////////////////////////////////////////////
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  ///////////////////////////////////////////////////////////////
+  // Custom Actions
+  ///////////////////////////////////////////////////////////////
+  action ( features : instance ) approveRequest result [1] $self;
+
+  ///////////////////////////////////////////////////////////////
+  // Validations
+  ///////////////////////////////////////////////////////////////
+  validation validateDates        on save { create; update; }
+  validation validateMandatory    on save { create; update; }
+  validation validateStatus       on save { update; }
+
+  ///////////////////////////////////////////////////////////////
+  // Determinations
+  ///////////////////////////////////////////////////////////////
+  determination setInitialStatus  on modify { create; }
+  determination setAdminData      on modify { create; update; }
+
+  mapping for zleave_request
+  {
+    RequestUUID          = request_uuid;
+    EmployeeID           = employee_id;
+    LeaveType            = leave_type;
+    StartDate            = start_date;
+    EndDate              = end_date;
+    Status               = status;
+    Reason               = reason;
+    CreatedBy            = created_by;
+    CreatedAt            = created_at;
+    LastChangedBy        = last_changed_by;
+    LastChangedAt        = last_changed_at;
+    LocalLastChangedAt   = local_last_changed_at;
+  }
+}

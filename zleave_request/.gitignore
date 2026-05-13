@@ -1,0 +1,11 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Eclipse project files (not needed in repo)
+.project
+.classpath
+.settings/
+
+# abapGit local files
+*.bak
